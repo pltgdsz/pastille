@@ -6,3 +6,5 @@ dist/
 *.spec
 squashfs-root/
 .pytest_cache/
+
+*.exe

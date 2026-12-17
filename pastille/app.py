@@ -5,14 +5,108 @@ import os
 import shutil
 import socket
 import sys
+import tempfile
 import time
 
 import gi
 
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-gi.require_version("GtkLayerShell", "0.1")
-from gi.repository import Gdk, Gio, GLib, Gtk, GtkLayerShell, Pango  # noqa: E402
+from gi.repository import Gdk, Gio, GLib, Gtk, Pango  # noqa: E402
+
+try:
+    gi.require_version("GtkLayerShell", "0.1")
+    from gi.repository import GtkLayerShell  # noqa: E402
+
+    HAS_LAYER_SHELL = True
+except (ValueError, ImportError):
+    # Hors Linux/Wayland (ex. Windows), GTK Layer Shell n'existe pas.
+    # On remplace par une fenetre GTK normale, sans decoration, placee en
+    # haut au centre de l'ecran.
+    HAS_LAYER_SHELL = False
+
+    class GtkLayerShell:  # type: ignore[no-redef]
+        class Layer:
+            OVERLAY = 0
+
+        class Edge:
+            TOP = 0
+            LEFT = 1
+            RIGHT = 2
+            BOTTOM = 3
+
+        class KeyboardMode:
+            NONE = 0
+            ON_DEMAND = 1
+
+        _windows = {}
+
+        @classmethod
+        def _place(cls, win):
+            info = cls._windows.get(id(win))
+            if info is None:
+                return False
+            try:
+                gdk_window = win.get_window()
+                if gdk_window is None or not win.get_mapped():
+                    return False
+                display = Gdk.Display.get_default()
+                monitor = display.get_primary_monitor() or display.get_monitor(0)
+                geo = monitor.get_geometry()
+                width = gdk_window.get_width()
+                x = geo.x + max(0, (geo.width - width) // 2)
+                gdk_window.move(x, geo.y + info["margin_top"])
+            except Exception:
+                pass
+            return False
+
+        @classmethod
+        def _schedule(cls, win):
+            GLib.idle_add(cls._place, win)
+
+        @classmethod
+        def init_for_window(cls, win):
+            cls._windows[id(win)] = {"win": win, "margin_top": 0}
+            try:
+                win.set_decorated(False)
+                win.set_keep_above(True)
+                win.set_skip_taskbar_hint(True)
+                win.set_skip_pager_hint(True)
+                win.connect("map-event", lambda *_: cls._schedule(win))
+                win.connect("size-allocate", lambda *_: cls._schedule(win))
+            except Exception:
+                pass
+
+        @classmethod
+        def set_namespace(cls, _win, _name):
+            pass
+
+        @classmethod
+        def set_layer(cls, _win, _layer):
+            pass
+
+        @classmethod
+        def set_anchor(cls, _win, _edge, _anchor):
+            pass
+
+        @classmethod
+        def set_margin(cls, win, edge, margin):
+            info = cls._windows.get(id(win))
+            if info is not None and edge == cls.Edge.TOP:
+                info["margin_top"] = margin
+                cls._schedule(win)
+
+        @classmethod
+        def set_exclusive_zone(cls, _win, _zone):
+            pass
+
+        @classmethod
+        def set_keyboard_mode(cls, _win, _mode):
+            pass
+
+        @classmethod
+        def set_monitor(cls, win, _monitor):
+            cls._schedule(win)
 
 from . import config as config_mod  # noqa: E402
 from . import i18n, services  # noqa: E402
@@ -258,6 +352,8 @@ def ease_out_back(t):
 
 
 def socket_path():
+    if os.name == "nt":
+        return os.path.join(tempfile.gettempdir(), "pastille.sock")
     base = os.environ.get("XDG_RUNTIME_DIR") or "/tmp"
     return os.path.join(base, "pastille-%d.sock" % os.getuid())
 

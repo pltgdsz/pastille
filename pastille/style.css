@@ -1,0 +1,607 @@
+/* Pastille — style "dynamic island" en verre.
+   Les couleurs (@bg, @accent1, ...) sont definies par app.py selon le theme
+   et la couleur d'accent. */
+
+* {
+  font-family: "Adwaita Sans", "Cantarell", "Noto Sans", sans-serif;
+  -gtk-icon-shadow: none;
+  text-shadow: none;
+}
+
+window.island-window,
+window.band-window {
+  background-color: transparent;
+}
+
+#band-area {
+  background-color: transparent;
+}
+
+#band-handle {
+  background-color: @band_handle;
+  border-radius: 3px;
+}
+
+/* --- Fenetre de reglages --- */
+window.settings-window {
+  background-color: @settings_bg;
+  color: @fg;
+}
+
+window.settings-window .settings-title {
+  font-size: 20px;
+  font-weight: bold;
+  color: @fg;
+}
+
+window.settings-window .settings-section {
+  font-size: 11px;
+  font-weight: bold;
+  color: @section;
+  margin-top: 6px;
+}
+
+window.settings-window .settings-item {
+  font-size: 14px;
+  color: @fg;
+}
+
+window.settings-window .settings-desc {
+  font-size: 12px;
+  color: @fg_dim;
+}
+
+window.settings-window notebook header {
+  background-color: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+window.settings-window notebook tab {
+  background-color: @surface;
+  border: 1px solid @surface_border;
+  border-radius: 10px;
+  padding: 6px 12px;
+  margin: 4px 2px;
+  color: @fg_dim;
+  box-shadow: none;
+}
+
+window.settings-window notebook tab:checked {
+  background-image: linear-gradient(135deg, @accent1, @accent2);
+  border-color: transparent;
+  color: @on_accent;
+}
+
+window.settings-window notebook stack,
+window.settings-window scrolledwindow,
+window.settings-window viewport {
+  background-color: transparent;
+  border: none;
+}
+
+window.settings-window colorbutton button {
+  padding: 4px;
+}
+
+#island {
+  background-color: @bg;
+  border: 1px solid @border;
+  color: @fg;
+  border-radius: 24px;
+}
+
+#island.collapsed {
+  border-radius: 21px;
+}
+
+#island.hidden {
+  background-color: transparent;
+  border-color: transparent;
+}
+
+#island.hovered {
+  background-color: @bg_hover;
+  border-color: @border_hover;
+}
+
+#island.expanded {
+  border-radius: 26px;
+}
+
+/* --- Pilule repliee --- */
+#pillbox {
+  padding: 0 4px;
+}
+
+#dot {
+  background-image: linear-gradient(135deg, @accent1, @accent2);
+  border-radius: 4px;
+}
+
+#pill-time {
+  font-size: 15px;
+  font-weight: bold;
+  color: @fg;
+}
+
+#pill-ctx {
+  font-size: 13px;
+  color: @fg_soft;
+}
+
+/* --- Panneau --- */
+#panel {
+  padding: 16px 18px 16px 18px;
+}
+
+#clock-big {
+  font-size: 26px;
+  font-weight: bold;
+  color: @fg;
+}
+
+#date {
+  font-size: 13px;
+  color: @fg_dim;
+}
+
+/* --- Boutons --- */
+button {
+  background-image: none;
+  background-color: @surface;
+  border: 1px solid @surface_border;
+  border-radius: 12px;
+  box-shadow: none;
+  color: @fg;
+  padding: 8px 14px;
+  font-size: 13px;
+}
+
+button:hover {
+  background-color: @surface_hover;
+  border-color: @surface_border_hover;
+}
+
+button:active {
+  background-color: @surface_active;
+}
+
+button:disabled {
+  color: @disabled;
+  background-color: @surface;
+  border-color: @surface_border;
+}
+
+button.tab {
+  background-color: transparent;
+  border-color: transparent;
+  border-radius: 11px;
+  padding: 7px 2px;
+  font-size: 11.5px;
+  font-weight: bold;
+  color: @fg_dim;
+}
+
+button.tab:hover {
+  background-color: @surface;
+  color: @fg;
+}
+
+button.tab.active,
+button.tab.active:hover {
+  background-image: linear-gradient(135deg, @accent1, @accent2);
+  border-color: transparent;
+  color: @on_accent;
+}
+
+button.ghost {
+  background-color: @surface;
+  border-color: @surface_border;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  color: @fg_soft;
+}
+
+button.ghost:hover {
+  background-color: @surface_hover;
+  color: @fg;
+}
+
+button.ghost.active,
+button.ghost.active:hover {
+  background-image: linear-gradient(135deg, @accent1, @accent2);
+  border-color: transparent;
+  color: @on_accent;
+}
+
+button.accent {
+  background-image: linear-gradient(135deg, @accent1, @accent2);
+  border-color: transparent;
+  color: @on_accent;
+  font-weight: bold;
+  padding: 8px 16px;
+}
+
+button.accent:hover {
+  background-image: linear-gradient(135deg, @accent1_light, @accent2_light);
+}
+
+button.chip {
+  background-color: @surface;
+  border-color: @surface_border;
+  border-radius: 9px;
+  padding: 4px 10px;
+  font-size: 12px;
+  color: @fg_soft;
+}
+
+button.chip:hover {
+  background-color: @accent_soft;
+  border-color: @accent_border;
+  color: @fg;
+}
+
+button.cal-nav {
+  min-width: 30px;
+  padding: 4px 10px;
+  border-radius: 9px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+/* --- Textes --- */
+.muted {
+  color: @fg_dim;
+}
+
+.small {
+  font-size: 13px;
+}
+
+.tiny {
+  font-size: 11.5px;
+  color: @fg_faint;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: bold;
+  color: @section;
+}
+
+.item-title {
+  font-size: 14px;
+  font-weight: bold;
+  color: @fg;
+}
+
+.big-value {
+  font-size: 20px;
+  font-weight: bold;
+  color: @fg;
+}
+
+.metric-value {
+  font-size: 13px;
+  font-weight: bold;
+  color: @fg;
+}
+
+/* --- Separateur, barres --- */
+separator {
+  background-color: @surface_border;
+  min-height: 1px;
+  border: none;
+}
+
+progressbar {
+  min-height: 6px;
+}
+
+progressbar trough {
+  background-color: @track;
+  border: none;
+  border-radius: 3px;
+  min-height: 6px;
+}
+
+progressbar progress {
+  background-image: linear-gradient(90deg, @accent1, @accent2);
+  border: none;
+  border-radius: 3px;
+  min-height: 6px;
+}
+
+/* --- Media --- */
+#art {
+  background-image: linear-gradient(135deg, @art1, @art2);
+  border: 1px solid @border;
+  border-radius: 18px;
+}
+
+#art-glyph {
+  font-size: 34px;
+  color: @glyph;
+}
+
+.media-title {
+  font-size: 19px;
+  font-weight: bold;
+  color: @fg;
+}
+
+.media-artist {
+  font-size: 14px;
+  color: @fg_soft;
+}
+
+button.media-btn {
+  min-width: 46px;
+  min-height: 46px;
+  padding: 0;
+  border-radius: 23px;
+  font-size: 14px;
+  font-weight: bold;
+  background-color: @surface;
+}
+
+button.media-btn:hover {
+  background-color: @surface_hover;
+}
+
+button.media-btn.play {
+  min-width: 58px;
+  min-height: 58px;
+  border-radius: 29px;
+  font-size: 17px;
+  background-image: linear-gradient(135deg, @accent1, @accent2);
+  border-color: transparent;
+  color: @on_accent;
+}
+
+button.media-btn.play:hover {
+  background-image: linear-gradient(135deg, @accent1_light, @accent2_light);
+}
+
+/* --- Horloge / calendrier --- */
+.clock-time {
+  font-size: 46px;
+  font-weight: bold;
+  color: @fg;
+}
+
+.cal-month {
+  font-size: 14px;
+  font-weight: bold;
+  color: @fg;
+}
+
+.cal-weekday {
+  font-size: 11px;
+  font-weight: bold;
+  color: @fg_faint;
+  padding: 2px 0;
+}
+
+.cal-day {
+  font-size: 13px;
+  color: @fg_soft;
+  padding: 4px 0;
+  border-radius: 8px;
+}
+
+.cal-day.weekend {
+  color: @fg_dim;
+}
+
+.cal-day.today {
+  background-image: linear-gradient(135deg, @accent1, @accent2);
+  color: @on_accent;
+  font-weight: bold;
+}
+
+/* --- Minuteur --- */
+.timer-display {
+  font-size: 40px;
+  font-weight: bold;
+  color: @fg;
+}
+
+/* --- Champs --- */
+entry {
+  background-color: @entry_bg;
+  border: 1px solid @entry_border;
+  border-radius: 9px;
+  color: @fg;
+  padding: 5px 8px;
+  font-size: 13px;
+  min-height: 22px;
+}
+
+entry:focus {
+  border-color: @accent_focus;
+  background-color: @entry_bg;
+}
+
+entry selection {
+  background-color: @accent_sel;
+  color: @fg;
+}
+
+#calc-input {
+  font-size: 20px;
+  padding: 12px 14px;
+  border-radius: 14px;
+}
+
+.calc-result {
+  font-size: 34px;
+  font-weight: bold;
+  color: @fg;
+}
+
+/* --- Combo disque --- */
+#disk-combo button,
+#mic-combo button {
+  padding: 3px 8px;
+  font-size: 12px;
+  border-radius: 8px;
+  min-height: 0;
+}
+
+/* --- Delai d'ouverture au survol (barre de progression de la pilule) --- */
+#pill-progress {
+  min-height: 3px;
+  background-color: transparent;
+}
+
+#pill-progress trough {
+  background-color: transparent;
+  border: none;
+  min-height: 3px;
+}
+
+#pill-progress progress {
+  background-image: linear-gradient(90deg, @accent1, @accent2);
+  border: none;
+  border-radius: 2px;
+  min-height: 3px;
+}
+
+/* --- Controles --- */
+#controls-scroll,
+#controls-scroll viewport,
+#controls-scroll box {
+  background-color: transparent;
+  border: none;
+}
+
+scale {
+  padding: 6px 0;
+}
+
+scale trough {
+  background-color: @track;
+  border: none;
+  border-radius: 4px;
+  min-height: 6px;
+}
+
+scale highlight {
+  background-image: linear-gradient(90deg, @accent1, @accent2);
+  border-radius: 4px;
+  min-height: 6px;
+}
+
+scale slider {
+  background-color: @fg;
+  border: none;
+  border-radius: 50%;
+  box-shadow: none;
+  min-width: 18px;
+  min-height: 18px;
+  margin: -6px;
+}
+
+scale:disabled highlight {
+  background-image: none;
+  background-color: @track;
+}
+
+scale:disabled slider {
+  background-color: @disabled;
+}
+
+switch {
+  background-color: @track;
+  border: 1px solid @surface_border;
+  border-radius: 14px;
+  min-width: 44px;
+  min-height: 24px;
+}
+
+switch:checked {
+  background-image: linear-gradient(135deg, @accent1, @accent2);
+  border-color: transparent;
+}
+
+switch slider {
+  background-color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  box-shadow: none;
+  min-width: 20px;
+  min-height: 20px;
+  margin: 2px;
+}
+
+/* --- Capture --- */
+button.capture-btn {
+  padding: 14px 28px;
+  font-size: 15px;
+  border-radius: 16px;
+}
+
+/* --- Presse-papiers --- */
+#clip-scroll {
+  background-color: @notes_bg;
+  border: 1px solid @surface_border;
+  border-radius: 14px;
+}
+
+#clip-scroll viewport,
+#clip-scroll box {
+  background-color: transparent;
+}
+
+button.clip-item {
+  background-color: @surface;
+  border: 1px solid @surface_border;
+  border-radius: 10px;
+  padding: 6px 10px;
+  color: @fg;
+}
+
+button.clip-item:hover {
+  background-color: @surface_hover;
+  border-color: @accent_border;
+}
+
+.clip-text {
+  font-size: 13px;
+  color: @fg;
+}
+
+/* --- Notes --- */
+#notes-scroll {
+  background-color: @notes_bg;
+  border: 1px solid @surface_border;
+  border-radius: 14px;
+}
+
+#notes,
+#notes text {
+  background-color: transparent;
+  color: @fg;
+  font-size: 14px;
+}
+
+textview text selection {
+  background-color: @accent_sel;
+  color: @fg;
+}
+
+scrollbar {
+  background-color: transparent;
+  border: none;
+}
+
+scrollbar slider {
+  background-color: @scrollbar;
+  border-radius: 4px;
+  min-width: 6px;
+  min-height: 24px;
+  margin: 2px;
+}
